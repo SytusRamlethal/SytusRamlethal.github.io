@@ -1,5 +1,6 @@
 ---
 import path from 'node:path'
+import AiAssistant from '@ai-island'
 import { getCollection } from 'astro:content'
 import License from '@components/misc/License.astro'
 import Markdown from '@components/misc/Markdown.astro'
@@ -25,6 +26,9 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props
+
+// AI 阅读助手只在 App 构建（PUBLIC_APP_BUILD=1）时挂载，线上站点不受影响
+const isAppBuild = import.meta.env.PUBLIC_APP_BUILD === '1'
 const { Content, headings } = await entry.render()
 
 const { remarkPluginFrontmatter } = await entry.render()
@@ -148,5 +152,7 @@ const jsonLd = {
             </div>}
         </a>
     </div> -->
+
+    {isAppBuild && <AiAssistant client:only="svelte" />}
 
 </MainGridLayout>

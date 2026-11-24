@@ -26,9 +26,11 @@ const isPublic = src.startsWith('/')
 // https://github.com/withastro/astro/issues/3373
 let img
 if (isLocal) {
-  const files = import.meta.glob<ImageMetadata>('../../**', {
-    import: 'default',
-  })
+  // 只收集图片，避免把整棵 src/ 拖进构建图（否则测试/工具文件也会被打包）
+  const files = import.meta.glob<ImageMetadata>(
+    '../../**/*.{png,jpg,jpeg,webp,avif,gif,svg}',
+    { import: 'default' },
+  )
   let normalizedPath = path
     .normalize(path.join('../../', basePath, src))
     .replace(/\\/g, '/')

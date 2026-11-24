@@ -18,6 +18,10 @@ import {
 import { defaultFavicons } from '../constants/icon'
 import type { Favicon } from '../types/config'
 import { url, pathsEqual } from '../utils/url-utils'
+
+// 主题样式与 CSS 变量（历史合并中丢失，App 构建/线上构建都需要）
+import '../styles/main.css'
+import '../styles/variables.styl'
 import 'katex/dist/katex.css'
 
 interface Props {
@@ -34,6 +38,9 @@ let { title, banner, description, lang, setOGTypeArticle } = Astro.props
 // Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
 // so use Swup hooks instead to change the height immediately when a link is clicked
 const isHomePage = pathsEqual(Astro.url.pathname, url('/'))
+
+// App 构建时启用（本地 asset server 需要显式 index.html 路径）
+const isAppBuild = import.meta.env.PUBLIC_APP_BUILD === '1'
 
 // defines global css variables
 // why doing this in Layout instead of GlobalStyles: https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
@@ -151,6 +158,35 @@ const bannerOffset =
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
 	>
+		{isAppBuild && (
+			<script is:inline>
+				// 静态页面在构建时已把内部链接改写成 index.html；这条兜底用于运行时生成的链接（如站内搜索结果）。
+				document.addEventListener(
+					'click',
+					function (event) {
+						var target = event.target
+						var anchor = target && target.closest ? target.closest('a[href]') : null
+						if (!anchor) return
+						var url
+						try {
+							url = new URL(anchor.getAttribute('href'), location.href)
+						} catch (error) {
+							return
+						}
+						if (url.origin !== location.origin) {
+							// 外链交给系统浏览器打开（Capacitor 会拦截外部导航）
+							event.preventDefault()
+							location.href = url.href
+							return
+						}
+						if (url.pathname === '/' || !url.pathname.endsWith('/')) return
+						url.pathname = url.pathname + 'index.html'
+						anchor.setAttribute('href', url.pathname + url.search + url.hash)
+					},
+					true,
+				)
+			</script>
+		)}
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
 

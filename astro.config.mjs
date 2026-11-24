@@ -4,6 +4,7 @@ import tailwind from '@astrojs/tailwind'
 import swup from '@swup/astro'
 import Compress from 'astro-compress'
 import icon from 'astro-icon'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypeComponents from 'rehype-components' /* Render the custom directive content */
@@ -19,6 +20,8 @@ import { parseDirectiveNode } from './src/plugins/remark-directive-rehype.js'
 import { remarkExcerpt } from './src/plugins/remark-excerpt.js'
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs'
 import "@fontsource-variable/jetbrains-mono/index.css";
+
+const isAppBuild = process.env.PUBLIC_APP_BUILD === '1'
 
 // https://astro.build/config
 export default defineConfig({
@@ -130,6 +133,17 @@ export default defineConfig({
     resolve: {
       alias: {
         '@iconify/svelte': 'node_modules/@iconify/svelte/dist/Icon.svelte',
+        // Web builds never need the AI island; point the import at a stub so
+        // the assistant code (and the DeepSeek endpoint) stays out of the
+        // deployed bundle.
+        '@ai-island': fileURLToPath(
+          new URL(
+            isAppBuild
+              ? './src/components/ai/AiAssistant.svelte'
+              : './src/components/ai/AiAssistantStub.svelte',
+            import.meta.url,
+          ),
+        ),
       },
     },
     ssr: {

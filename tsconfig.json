@@ -11,6 +11,7 @@
       }
     ],
     "paths": {
+      "@ai-island": ["src/components/ai/AiAssistant.svelte"],
       "@components/*": ["src/components/*"],
       "@assets/*": ["src/assets/*"],
       "@constants/*": ["src/constants/*"],
