@@ -74,21 +74,6 @@
   scroll-margin-top: 5rem;
 }
 
-.custom-md .trip-journal h2 .anchor {
-  display: inline-block;
-  margin-left: 0.25rem;
-  color: var(--primary) !important;
-  font-weight: 400;
-  text-decoration: none !important;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.custom-md .trip-journal h2:hover .anchor,
-.custom-md .trip-journal h2:focus-within .anchor {
-  opacity: 0.65;
-}
-
 .custom-md .trip-journal p {
   line-height: 1.85;
 }
