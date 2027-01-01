@@ -22,6 +22,7 @@ import { url, pathsEqual } from '../utils/url-utils'
 // 主题样式与 CSS 变量（历史合并中丢失，App 构建/线上构建都需要）
 import '../styles/main.css'
 import '../styles/variables.styl'
+import '../styles/trip-journal.css'
 import 'katex/dist/katex.css'
 
 interface Props {
@@ -538,10 +539,20 @@ function createPhotoSwipe() {
 		if (element instanceof HTMLImageElement) {
 			itemData.src = element.src
 
-			itemData.w = Number(element.naturalWidth || window.innerWidth)
-			itemData.h = Number(element.naturalHeight || window.innerHeight)
+			// 游记里的响应式图片带有 width/height 属性；用原始尺寸，
+			// 避免 srcset 的密度修正把灯箱尺寸限制在页面上显示的宽度。
+			const inJournal = !!element.closest(".trip-journal")
+			const attrW = Number(element.getAttribute("width"))
+			const attrH = Number(element.getAttribute("height"))
+			if (inJournal && attrW > 0 && attrH > 0) {
+				itemData.w = attrW
+				itemData.h = attrH
+			} else {
+				itemData.w = Number(element.naturalWidth || window.innerWidth)
+				itemData.h = Number(element.naturalHeight || window.innerHeight)
+			}
 
-			itemData.msrc = element.src
+			itemData.msrc = element.currentSrc || element.src
 		}
 
 		return itemData

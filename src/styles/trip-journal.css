@@ -1,0 +1,195 @@
+/* 2026 日本九日游记：文章内专属排版 */
+.custom-md .trip-overview {
+  margin: 1.75rem 0 2.25rem;
+  padding: 1rem 1.15rem 0.55rem;
+  border: 1px solid var(--line-divider);
+  border-radius: var(--radius-large);
+  background: var(--btn-regular-bg);
+}
+
+.custom-md .trip-overview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  margin-bottom: 0.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--line-divider);
+}
+
+.custom-md .trip-overview-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--tw-prose-headings, inherit);
+}
+
+.custom-md .trip-overview-range {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+
+.custom-md .trip-overview-row {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.85rem;
+  padding: 0.44rem 0;
+}
+
+.custom-md .trip-overview-row + .trip-overview-row {
+  border-top: 1px dashed var(--line-divider);
+}
+
+.custom-md .trip-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.custom-md .trip-route {
+  font-size: 0.89rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.custom-md .trip-note {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: right;
+  opacity: 0.58;
+}
+
+.custom-md .trip-journal h2 {
+  margin-top: 2.8rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--line-divider);
+  font-size: 1.5rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  scroll-margin-top: 5rem;
+}
+
+.custom-md .trip-journal h2 .anchor {
+  display: inline-block;
+  margin-left: 0.25rem;
+  color: var(--primary) !important;
+  font-weight: 400;
+  text-decoration: none !important;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.custom-md .trip-journal h2:hover .anchor,
+.custom-md .trip-journal h2:focus-within .anchor {
+  opacity: 0.65;
+}
+
+.custom-md .trip-journal p {
+  line-height: 1.85;
+}
+
+.custom-md .trip-figure {
+  margin: 1.6rem 0;
+  padding: 0;
+}
+
+.custom-md .trip-figure--solo {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.custom-md .trip-figure--medium {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.custom-md .trip-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin: 1.6rem 0;
+}
+
+.custom-md .trip-gallery--trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.custom-md .trip-gallery .trip-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.custom-md .trip-gallery--trio .trip-figure img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.custom-md .trip-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 !important;
+  border-radius: 0.85rem;
+  box-shadow: 0 10px 28px -14px rgb(0 0 0 / 35%), 0 2px 8px rgb(0 0 0 / 8%);
+  cursor: zoom-in;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .custom-md .trip-figure img:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -14px rgb(0 0 0 / 42%), 0 2px 8px rgb(0 0 0 / 10%);
+  }
+}
+
+:root.dark .custom-md .trip-figure img {
+  box-shadow: 0 10px 28px -14px rgb(0 0 0 / 70%), 0 0 0 1px rgb(255 255 255 / 8%);
+}
+
+.custom-md .trip-figure figcaption {
+  margin-top: 0.55rem;
+  padding: 0 0.15rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  font-weight: 400;
+  text-align: center;
+  color: inherit;
+  opacity: 0.56;
+}
+
+@media (max-width: 700px) {
+  .custom-md .trip-gallery,
+  .custom-md .trip-gallery--trio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .custom-md .trip-gallery--trio .trip-figure {
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  .custom-md .trip-overview {
+    padding: 0.9rem 0.9rem 0.5rem;
+  }
+
+  .custom-md .trip-overview-row {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    row-gap: 0.1rem;
+  }
+
+  .custom-md .trip-note {
+    grid-column: 2;
+    text-align: left;
+  }
+}
